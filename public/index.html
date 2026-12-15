@@ -3,71 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <title>Deep Learning Café</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
-  </div>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="mascot-area">
+        <button
+          type="button"
+          id="mascot"
+          class="mascot-btn"
+          aria-label="Click Pip the Coffee Mug"
+          title="Click me!"
+        >
+          <svg
+            class="pip-svg"
+            viewBox="0 0 120 120"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Soft ground shadow -->
+            <ellipse cx="56" cy="107" rx="30" ry="4.5" fill="#DFD1BE" />
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
+            <!-- Rising steam curls -->
+            <g class="pip-steam">
+              <path
+                class="steam-line steam-1"
+                d="M40 36 C36 30, 44 24, 40 18"
+                fill="none"
+                stroke="#8D6E63"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <path
+                class="steam-line steam-2"
+                d="M52 35 C48 28, 56 21, 52 14"
+                fill="none"
+                stroke="#795548"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              />
+              <path
+                class="steam-line steam-3"
+                d="M64 36 C60 30, 68 24, 64 18"
+                fill="none"
+                stroke="#8D6E63"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </g>
 
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
+            <!-- Mug + handle group for wiggle animation -->
+            <g class="pip-mug">
+              <!-- Mug handle (right side) -->
+              <path
+                d="M80 55 C101 53, 101 86, 80 84"
+                fill="none"
+                stroke="#3E2723"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <path
+                d="M80 55 C101 53, 101 86, 80 84"
+                fill="none"
+                stroke="#E8D5B7"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
 
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
+              <!-- Mug body -->
+              <path
+                d="M22 47 C22 44, 82 44, 82 47 L80 85 C79 97, 68 102, 52 102 C36 102, 25 97, 24 85 Z"
+                fill="#E8D5B7"
+                stroke="#3E2723"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+              />
+              <!-- Subtle ceramic highlight -->
+              <path
+                d="M30 57 L31 83"
+                fill="none"
+                stroke="#F6EDE0"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                opacity="0.85"
+              />
 
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
+              <!-- Mug rim & dark coffee -->
+              <ellipse
+                cx="52"
+                cy="47"
+                rx="30"
+                ry="7.5"
+                fill="#F4E9D8"
+                stroke="#3E2723"
+                stroke-width="3.2"
+              />
+              <ellipse cx="52" cy="47.5" rx="24.5" ry="4.8" fill="#4A312C" />
+              <path
+                d="M38 47 Q45 45 51 47"
+                fill="none"
+                stroke="#8D6E63"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
 
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
+              <!-- Rosy cheeks -->
+              <ellipse cx="32" cy="78" rx="4.8" ry="2.8" fill="#D59B7B" opacity="0.72" />
+              <ellipse cx="72" cy="78" rx="4.8" ry="2.8" fill="#D59B7B" opacity="0.72" />
 
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
+              <!-- Simple friendly eyes (default) -->
+              <g class="eyes-open">
+                <circle cx="40" cy="72" r="4.2" fill="#3E2723" />
+                <circle cx="38.6" cy="70.5" r="1.5" fill="#FBF8F3" />
+                <circle cx="64" cy="72" r="4.2" fill="#3E2723" />
+                <circle cx="62.6" cy="70.5" r="1.5" fill="#FBF8F3" />
+              </g>
 
-      button.disabled = false;
-      input.focus();
-    }
+              <!-- Happy squint eyes (on click) -->
+              <g class="eyes-happy">
+                <path
+                  d="M35.5 73 Q40 67 44.5 73"
+                  fill="none"
+                  stroke="#3E2723"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M59.5 73 Q64 67 68.5 73"
+                  fill="none"
+                  stroke="#3E2723"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+              </g>
 
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+              <!-- Small smile & thinking mouth -->
+              <path
+                class="mouth-smile"
+                d="M47.5 76.5 Q52 81.5 56.5 76.5"
+                fill="none"
+                stroke="#3E2723"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <circle
+                class="mouth-think"
+                cx="52"
+                cy="78"
+                r="2.4"
+                fill="#4A312C"
+              />
+            </g>
+          </svg>
+        </button>
+
+        <div class="header-copy">
+          <div class="title-row">
+            <h1>Deep Learning Café</h1>
+            <span class="badge">Pip</span>
+          </div>
+          <p id="speech-bubble" class="speech-bubble" aria-live="polite">
+            Hi! Click me or ask a question below.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section id="chat" class="chat-box" aria-live="polite">
+      <div class="msg bot">Hi! Ask me anything to get started.</div>
+    </section>
+
+    <footer id="row" class="input-row">
+      <input
+        id="input"
+        type="text"
+        placeholder="Ask Pip a question..."
+        autocomplete="off"
+      >
+      <button id="send" type="button">Send</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
