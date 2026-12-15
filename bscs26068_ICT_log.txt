@@ -78,3 +78,43 @@ Task 13: checked git status to make sure .env and .venv were not included, then 
 
 
 
+
+
+
+LAB 15
+
+Frontend design and deployment
+
+
+
+Antigravity 
+* got Antigravity from extension VS code . then also opened the project.
+*  I asked Antigravity to make my chatbot page clean but interesting and fun , with an original cartoon character that reacts when clicked, beige and dark brown colours are preffered , and HTML, CSS and JS in separate files (index.html, style.css, script.js).
+* I told it to only change files inside the public folder and not touch main.py, requirements.txt, .env or .gitignore, and to show me its plan first.
+* It made a plan with an acorn character called Pip. I checked the plan and the changes before accepting, and made sure index.html had no inline CSS or JS.
+
+What I asked to change myself :
+* I didn't like the character's face, so I asked for a cuter one and that looked more friendly. I still didn't like it, so I changed it to a coffee mug character.
+* I changed the title from "PDF Chatbot" to "Deep Learning Café" and the input text to "Ask Pip a question...". Pip is basically the character's name.
+* I asked for a different background on both sides with coffee mugs, ink pens, paper sheets, candies and brown flowers making it aesthetic and according to the vibe i wanted.
+* Answers were showing ** stars instead of bold text, so I asked it to fix that.
+
+What went wrong Afterwards and how It was fixed :
+* After splitting the files, style.css and script.js would not load on 127.0.0.1 because main.py only served index.html. The TA allowed adding two routes in main.py only for these files, so I asked Antigravity to do just that and checked nothing else in main.py changed.
+*  Antigravity showed a 503 "no capacity" error once, but it retried and finished itself automatically.
+* My repo did not show on Vercel, so I fixed it with "Adjust GitHub App Permissions", just added project from selection and then imported it.
+
+
+
+
+Live site test:
+  tested memory by asking the same three questions on the live site and on my laptop:
+  1. "What is a neural network?"
+  2. "in shorter and simpler words?"
+  3. "in a line only"
+
+* On Vercel: the first answer was correct. But the second one talked about sentence embeddings and the third one talked about averaging word vectors. It never went back to neural networks, so it did not remember what I asked before.
+* On my laptop (127.0.0.1): the first answer was correct, and the second one also went off topic (word embeddings). But the third one said "A neural network is a collection of weights…", so it did remember my first question.
+
+* Why this happens: main.py keeps the chat history in the server's memory. On my laptop the server is running all the time, so the history stays. On Vercel the server can shut down or a different copy can answer each message, so the history gets wiped and every message is treated like a new chat.
+* The second question went wrong on both because "in shorter and simpler words?" has no topic in it, so the search in Pinecone just picked random parts of the book. These are my experiences with chatbot and questions.
